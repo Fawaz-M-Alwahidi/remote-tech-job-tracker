@@ -1,2 +1,2 @@
 jupyterlab
-pandas
+pandas>=2.1

@@ -2,3 +2,6 @@
 .venv/
 __pycache__/
 remotive_jobs_*.csv
+remotive_skills_*.csv
+.remotive-snapshot.json
+.remotive-snapshot.tmp

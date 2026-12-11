@@ -8,7 +8,10 @@ A Python notebook by **Fawaz Mohammed Alwahidi** that helps job seekers find rem
 - Parses publication dates and removes duplicate listing URLs.
 - Filters by publication year, job category, title keywords, eligibility labels, and recency.
 - Shows each listing's company, salary when provided, location requirements, and original link.
-- Counts how many matched listings mention each tracked skill and optionally exports results to CSV.
+- Ranks jobs by the number of profile skills mentioned in the description, then by publication date.
+- Summarizes skill mentions, skills outside your profile, and salary disclosure by category.
+- Optionally compares the current feed with the previous saved snapshot and marks new listings.
+- Exports the shortlist and skill summary as separate CSV files when enabled.
 
 ## Run locally on Windows
 
@@ -30,8 +33,14 @@ Open [JobTracker.ipynb](JobTracker.ipynb) and select **Run All**. The default vi
 | `KEYWORDS` | Optional title terms, such as `("Python", "Junior", "Data Analyst")`. |
 | `ELIGIBLE_LOCATIONS` | Optional terms to match in eligibility labels, such as `("Worldwide", "EMEA")`. |
 | `LATEST_DAYS` | Optional limit to listings published within the last N days. |
-| `SAVE_CSV` | Set to `True` to export the filtered listings. |
+| `EXCLUDE_TITLES` | Title terms to hide, such as Senior or Lead. |
+| `JOB_TYPES` | Listing types to include, such as full-time or contract. |
+| `MY_SKILLS` | Skills to use when ranking and annotating the shortlist. |
+| `SALARY_ONLY` | Keep listings with salary information. |
+| `SHOW_ROWS` | Maximum number of jobs to display. CSV exports include all matches. |
+| `TRACK_CHANGES` | Save the Remotive feed's URLs locally and compare them on the next run. |
+| `SAVE_CSV` | Export the shortlist and skill summary. |
 
 ## Data source
 
-[Remotive](https://remotive.com/remote-jobs/api) supplies the listings. Its public feed delays postings by 24 hours. Check the original listing to confirm where you can apply from. The skill counts describe the filtered listings returned by this source.
+[Remotive](https://remotive.com/remote-jobs/api) supplies the listings. Its public feed delays postings by 24 hours. Check the original listing to confirm where you can apply from. Skills are counted once per matching listing, whether the description calls them required or optional. A listing absent from a later snapshot may have been removed from the feed for any reason.
