@@ -41,6 +41,24 @@ Open [JobTracker.ipynb](JobTracker.ipynb) and select **Run All**. The default vi
 | `TRACK_CHANGES` | Save the Remotive feed's URLs locally and compare them on the next run. |
 | `SAVE_CSV` | Export the shortlist and skill summary. |
 
+## Track your applications locally
+
+After discovering jobs in the notebook, save only the ones you want to follow. The standalone Python CLI uses SQLite and needs no extra packages or API calls. The database defaults to `~/.remote-tech-job-tracker/applications.sqlite3`, outside the repository. Use `--db PATH` before a command to select a different database. Keep databases and exported personal data out of Git.
+
+```bash
+python applications.py add https://example.com/job "Data Analyst" "Example Company"
+python applications.py status 1 applied
+python applications.py status 1 interview
+python applications.py list --status interview
+python applications.py history 1
+python applications.py summary
+python applications.py export my-applications.csv
+```
+
+To save one real listing from the notebook, set `SAVE_CSV = True`, run the notebook, then pass the generated shortlist filename and exact listing URL to `python applications.py save SHORTLIST.csv LISTING_URL`. Adding the same URL again preserves its existing status. Statuses: saved, applied, interview, offer, rejected, withdrawn. Status changes are recorded with UTC timestamps; changes are manual, not automatic. CSV exports do not overwrite existing files and neutralize formula-like cells. The database is local, not encrypted; protect it as you would any personal file.
+
+Run the offline regression tests with `python -m unittest -v`. The tracker is independent of the notebook's live feed.
+
 ## Data source
 
 [Remotive](https://remotive.com/remote-jobs/api) supplies the listings. Its public feed delays postings by 24 hours. Check the original listing to confirm where you can apply from. Skills are counted once per matching listing, whether the description calls them required or optional. A listing absent from a later snapshot may have been removed from the feed for any reason.
